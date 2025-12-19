@@ -1,0 +1,81 @@
+/* Enhanced Design System - Sky Blue Gradient Background */
+html {
+  scroll-behavior: smooth;
+}
+
+/* App Background with gradient */
+body {
+  background: linear-gradient(135deg, #e3f2fd 0%, #f1f8e9 50%, #e0f2f1 100%) !important;
+  position: relative;
+}
+
+/* Create floating decorative background elements */
+body::before {
+  content: '';
+  position: fixed;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle at 20% 50%, rgba(25, 118, 210, 0.08) 0%, transparent 50%);
+  top: -150px;
+  right: -150px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  animation: float-animation 20s ease-in-out infinite;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle at 80% 80%, rgba(56, 142, 60, 0.06) 0%, transparent 50%);
+  bottom: -100px;
+  left: -100px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  animation: float-animation 18s ease-in-out infinite reverse;
+}
+
+@keyframes float-animation {
+  0%, 100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  33% {
+    transform: translate(30px, -30px) rotate(5deg);
+  }
+  66% {
+    transform: translate(-20px, 20px) rotate(-5deg);
+  }
+}
+
+/* Ensure all main containers appear above decorative background */
+.home-container,
+.auth-container,
+.dashboard-container,
+.exercise-detail-container,
+.session-container-fullscreen {
+  position: relative;
+  z-index: 1;
+}
+
+.home-container {
+  background: transparent;
+}
+
+.auth-container {
+  background: transparent;
+}
+
+.dashboard-container {
+  background: transparent;
+}
+
+.exercise-detail-container {
+  background: transparent;
+}
+
+.session-container-fullscreen {
+  background: transparent;
+}
